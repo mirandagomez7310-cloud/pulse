@@ -1,8 +1,13 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:is(.dark *));
+/* shortcut: theme follows the OS; add a .dark class toggle when /settings gets a theme switch */
+@custom-variant dark (@media (prefers-color-scheme: dark));
 
 @theme inline {
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-label: var(--font-barlow-condensed), var(--font-barlow), ui-sans-serif, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -26,87 +31,114 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --color-rail: var(--rail);
+  --color-rail-foreground: var(--rail-foreground);
+  --color-rail-muted: var(--rail-muted);
+  --color-rail-active: var(--rail-active);
+  --color-up: var(--up);
+  --color-degraded: var(--degraded);
+  --color-down: var(--down);
+  --color-down-tint: var(--down-tint);
+  --color-alert: var(--alert);
+  --color-alert-ink: var(--alert-ink);
+  --color-alert-tint: var(--alert-tint);
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
 }
 
+/* Gate board: ink panels, hairline rows, one alert yellow reserved for "changed, not yet seen". */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --background: #e6e8eb;
+  --foreground: #0b0d10;
+  --card: #ffffff;
+  --card-foreground: #0b0d10;
+  --popover: #ffffff;
+  --popover-foreground: #0b0d10;
+  --primary: #0b0d10;
+  --primary-foreground: #ffffff;
+  --secondary: #ffffff;
+  --secondary-foreground: #0b0d10;
+  --muted: #d8dbdf;
+  --muted-foreground: #4d535b;
+  --accent: #d8dbdf;
+  --accent-foreground: #0b0d10;
+  --destructive: #b42318;
+  --border: #c4c8cd;
+  --input: #9aa0a7;
+  --ring: #0b0d10;
+  --chart-1: #1c2127;
+  --chart-2: #6b7178;
+  --chart-3: #1e7a46;
+  --chart-4: #a14a07;
+  --chart-5: #b42318;
+  --radius: 3px;
+  --rail: #0b0d10;
+  --rail-foreground: #f2f2ee;
+  --rail-muted: #a6abb2;
+  --rail-active: #1c2127;
+  --up: #1e7a46;
+  --degraded: #a14a07;
+  --down: #b42318;
+  --down-tint: #f8e1de;
+  --alert: #ffd400;
+  --alert-ink: #0b0d10;
+  --alert-tint: #fff4bf;
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #111418;
+    --foreground: #f2f2ee;
+    --card: #1b1f25;
+    --card-foreground: #f2f2ee;
+    --popover: #1b1f25;
+    --popover-foreground: #f2f2ee;
+    --primary: #f2f2ee;
+    --primary-foreground: #111418;
+    --secondary: #1b1f25;
+    --secondary-foreground: #f2f2ee;
+    --muted: #22272e;
+    --muted-foreground: #a6abb2;
+    --accent: #22272e;
+    --accent-foreground: #f2f2ee;
+    --destructive: #ff6b5e;
+    --border: #2a2f36;
+    --input: #4a5058;
+    --ring: #f2f2ee;
+    --chart-1: #f2f2ee;
+    --chart-2: #a6abb2;
+    --chart-3: #7ccb94;
+    --chart-4: #ff9f43;
+    --chart-5: #ff6b5e;
+    --rail: #0b0d10;
+    --rail-foreground: #f2f2ee;
+    --rail-muted: #a6abb2;
+    --rail-active: #1c2127;
+    --up: #7ccb94;
+    --degraded: #ff9f43;
+    --down: #ff6b5e;
+    --down-tint: #2e1816;
+    --alert: #ffd400;
+    --alert-ink: #0b0d10;
+    --alert-tint: #2b2610;
+  }
+}
+
+/* The monitor pass: always light paper, in both schemes, held against the ink board. */
+.paper {
+  --card: #f4f4f1;
+  --card-foreground: #0b0d10;
+  --foreground: #0b0d10;
+  --background: #f4f4f1;
+  --muted-foreground: #4d535b;
+  --border: #b9bdc2;
+  --ring: #0b0d10;
+  --up: #1e7a46;
+  --degraded: #a14a07;
+  --down: #b42318;
+  color-scheme: light;
 }
 
 @layer base {
@@ -114,7 +146,37 @@
     @apply border-border outline-ring/50;
   }
 
+  html {
+    color-scheme: light dark;
+    scrollbar-color: var(--input) transparent;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background font-sans text-foreground antialiased;
+    font-variant-numeric: tabular-nums;
+    caret-color: var(--foreground);
+  }
+
+  ::selection {
+    background: var(--foreground);
+    color: var(--background);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

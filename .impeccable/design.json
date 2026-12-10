@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T01:00:00Z",
+  "title": "Design System: Pulse",
+  "extensions": {
+    "colorMeta": {
+      "ink": { "role": "primary", "displayName": "Gate Ink", "canonical": "#0b0d10", "tonalRamp": ["#0b0d10", "#1c2127", "#2a2f36", "#4d535b", "#6b7178", "#9aa0a7", "#c4c8cd", "#e6e8eb"] },
+      "alert-yellow": { "role": "secondary", "displayName": "Signal Yellow", "canonical": "#ffd400", "tonalRamp": ["#2b2610", "#5a4a00", "#8a7200", "#bfa000", "#ffd400", "#ffe14d", "#ffec8c", "#fff4bf"] },
+      "alert-tint": { "role": "secondary", "displayName": "Signal Tint", "canonical": "#fff4bf" },
+      "alert-tint-dark": { "role": "secondary", "displayName": "Signal Tint (dark)", "canonical": "#2b2610" },
+      "up-green": { "role": "tertiary", "displayName": "Departed Green", "canonical": "#1e7a46", "tonalRamp": ["#0d2a19", "#14482a", "#1e7a46", "#2f9a5d", "#57b57b", "#7ccb94", "#b3e2c1", "#e3f4e8"] },
+      "up-green-dark": { "role": "tertiary", "displayName": "Departed Green (dark)", "canonical": "#7ccb94" },
+      "degraded-orange": { "role": "tertiary", "displayName": "Delay Orange", "canonical": "#a14a07", "tonalRamp": ["#2e1604", "#5a2a05", "#a14a07", "#c96510", "#ff9f43", "#ffbb7a", "#ffd7b0", "#fff0e2"] },
+      "degraded-orange-dark": { "role": "tertiary", "displayName": "Delay Orange (dark)", "canonical": "#ff9f43" },
+      "down-red": { "role": "tertiary", "displayName": "Cancelled Red", "canonical": "#b42318", "tonalRamp": ["#2e1816", "#5c1a14", "#b42318", "#d8463a", "#ff6b5e", "#ff9a90", "#fcc4bd", "#f8e1de"] },
+      "down-red-dark": { "role": "tertiary", "displayName": "Cancelled Red (dark)", "canonical": "#ff6b5e" },
+      "down-tint": { "role": "tertiary", "displayName": "Cancelled Tint", "canonical": "#f8e1de" },
+      "ink-ground": { "role": "neutral", "displayName": "Board Ground", "canonical": "#111418" },
+      "ink-panel": { "role": "neutral", "displayName": "Board Panel", "canonical": "#1b1f25" },
+      "ink-raised": { "role": "neutral", "displayName": "Board Raised", "canonical": "#22272e" },
+      "rail-active": { "role": "neutral", "displayName": "Rail Active", "canonical": "#1c2127" },
+      "panel-light": { "role": "neutral", "displayName": "Panel Light", "canonical": "#e6e8eb" },
+      "paper": { "role": "neutral", "displayName": "Pass Paper", "canonical": "#f4f4f1" },
+      "card-white": { "role": "neutral", "displayName": "Card White", "canonical": "#ffffff" },
+      "chalk": { "role": "neutral", "displayName": "Chalk", "canonical": "#f2f2ee" },
+      "muted-light": { "role": "neutral", "displayName": "Muted Fill", "canonical": "#d8dbdf" },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "#c4c8cd" },
+      "hairline-paper": { "role": "neutral", "displayName": "Hairline on Paper", "canonical": "#b9bdc2" },
+      "hairline-dark": { "role": "neutral", "displayName": "Hairline (dark)", "canonical": "#2a2f36" },
+      "field-stroke": { "role": "neutral", "displayName": "Field Stroke", "canonical": "#9aa0a7" },
+      "slate-text": { "role": "neutral", "displayName": "Slate", "canonical": "#4d535b" },
+      "slate-text-dark": { "role": "neutral", "displayName": "Slate (dark, rail)", "canonical": "#a6abb2" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Status word on the monitor pass, one per pass." },
+      "headline": { "displayName": "Headline", "purpose": "Page title with a Slate qualifier." },
+      "figure": { "displayName": "Figure", "purpose": "Count strip numbers." },
+      "title": { "displayName": "Title", "purpose": "Monitor name heading the pass." },
+      "body": { "displayName": "Body", "purpose": "Table cells, inputs, captions; tabular figures." },
+      "label": { "displayName": "Label", "purpose": "Column heads, count labels, pass field labels; uppercase, Slate." },
+      "control": { "displayName": "Control", "purpose": "Buttons and rail items; uppercase." },
+      "mono": { "displayName": "Mono", "purpose": "Method and endpoint URLs." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ack-fade", "value": "300ms ease-out", "purpose": "Change marker and row tint fade out on acknowledge (opacity, visibility, background-color)." },
+      { "name": "reduced-motion", "value": "0.01ms", "purpose": "All transitions and animations collapse under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px", "note": "p95 column, four-column count strip" },
+      { "name": "md", "value": "768px", "note": "vertical rail, change-marker column" },
+      { "name": "xl", "value": "1280px", "note": "sticky 400px pass column, next-check column" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Gate Ink fill, condensed uppercase label; the one primary action per view.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M5 12h14M12 5v14\"/></svg>New monitor</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: none; border-radius: 3px; background: #0b0d10; color: #ffffff; font-family: 'Barlow Condensed', 'Barlow', ui-sans-serif, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background 0.15s; } .ds-btn-primary:hover { background: rgba(11,13,16,0.9); } .ds-btn-primary:focus-visible { outline: 2px solid #0b0d10; outline-offset: 2px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action on the board, hairline border on the page ground.",
+      "html": "<button class=\"ds-btn-outline\">Apply</button>",
+      "css": ".ds-btn-outline { height: 36px; padding: 0 16px; border: 1px solid #c4c8cd; border-radius: 3px; background: #e6e8eb; color: #0b0d10; font-family: 'Barlow Condensed', 'Barlow', ui-sans-serif, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background 0.15s; } .ds-btn-outline:hover { background: #d8dbdf; } .ds-btn-outline:focus-visible { outline: 2px solid #0b0d10; outline-offset: 2px; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Board search with inset Slate icon.",
+      "html": "<label class=\"ds-search\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input placeholder=\"Search by name or URL\" aria-label=\"Search monitors\"></label>",
+      "css": ".ds-search { position: relative; display: block; width: 280px; } .ds-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #4d535b; pointer-events: none; } .ds-search input { width: 100%; height: 36px; padding: 0 12px 0 36px; border: 1px solid #9aa0a7; border-radius: 2px; background: #ffffff; color: #0b0d10; font-family: 'Barlow', ui-sans-serif, sans-serif; font-size: 15px; } .ds-search input::placeholder { color: #4d535b; } .ds-search input:focus-visible { outline: 2px solid #0b0d10; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ink Rail",
+      "kind": "nav",
+      "refersTo": "rail-nav-item",
+      "description": "Always-ink left rail with condensed uppercase items.",
+      "html": "<nav class=\"ds-rail\" aria-label=\"Main\"><a class=\"ds-rail-brand\" href=\"#\">Pulse</a><a class=\"ds-rail-item\" href=\"#\" aria-current=\"page\">Overview</a><a class=\"ds-rail-item\" href=\"#\">Incidents</a><span class=\"ds-rail-item ds-rail-soon\">Analytics <small>Soon</small></span></nav>",
+      "css": ".ds-rail { display: flex; flex-direction: column; width: 200px; padding: 20px 0; background: #0b0d10; color: #f2f2ee; font-family: 'Barlow Condensed', 'Barlow', ui-sans-serif, sans-serif; } .ds-rail-brand { padding: 0 20px 24px; color: #f2f2ee; font-size: 22px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; } .ds-rail-item { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 20px; color: #a6abb2; font-size: 15px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; transition: background 0.15s, color 0.15s; } .ds-rail-item:hover, .ds-rail-item[aria-current] { background: #1c2127; color: #f2f2ee; } .ds-rail-item:focus-visible { outline: 2px solid #f2f2ee; outline-offset: -2px; } .ds-rail-soon, .ds-rail-soon:hover { background: none; color: rgba(166,171,178,0.8); } .ds-rail-soon small { font-size: 11px; font-weight: 500; }"
+    },
+    {
+      "name": "Status Label",
+      "kind": "chip",
+      "description": "State word plus icon in the state's hue; never color alone.",
+      "html": "<span class=\"ds-state ds-down\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" aria-hidden=\"true\"><path d=\"M7.86 2h8.28L22 7.86v8.28L16.14 22H7.86L2 16.14V7.86z\"/><path d=\"m15 9-6 6M9 9l6 6\"/></svg>Down</span> <span class=\"ds-state ds-degraded\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4M12 17h.01\"/></svg>Degraded</span> <span class=\"ds-state ds-up\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg>Up</span>",
+      "css": ".ds-state { display: inline-flex; align-items: center; gap: 6px; margin-right: 16px; font-family: 'Barlow Condensed', 'Barlow', ui-sans-serif, sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; } .ds-down { color: #b42318; } .ds-degraded { color: #a14a07; } .ds-up { color: #1e7a46; }"
+    },
+    {
+      "name": "Change Marker",
+      "kind": "custom",
+      "refersTo": "change-marker",
+      "description": "Signal Yellow chip on a lit row, held until acknowledged; the board's signature.",
+      "html": "<div class=\"ds-row-lit\"><span>Billing API</span><button class=\"ds-change\" type=\"button\" aria-label=\"Acknowledge change on Billing API\">Changed 14:02 <span aria-hidden=\"true\">Ack</span></button></div>",
+      "css": ".ds-row-lit { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 8px; border-bottom: 1px solid #c4c8cd; background: #fff4bf; color: #0b0d10; font-family: 'Barlow', ui-sans-serif, sans-serif; font-size: 15px; font-weight: 500; } .ds-change { display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 8px; border: none; border-radius: 2px; background: #ffd400; color: #0b0d10; font-family: 'Barlow Condensed', 'Barlow', ui-sans-serif, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: opacity 300ms ease-out, filter 300ms ease-out; } .ds-change span { padding-left: 8px; border-left: 1px solid rgba(11,13,16,0.3); } .ds-change:hover { filter: brightness(0.95); } .ds-change:focus-visible { outline: 2px solid #0b0d10; outline-offset: 2px; }"
+    },
+    {
+      "name": "Monitor Pass",
+      "kind": "card",
+      "refersTo": "monitor-pass",
+      "description": "Selected monitor as a paper pass with dashed tear lines; always light.",
+      "html": "<aside class=\"ds-pass\"><div class=\"ds-tear ds-pass-head\"><h2>Billing API</h2><span class=\"ds-lbl\">Incident #42</span></div><div class=\"ds-tear\"><p class=\"ds-lbl\">Status</p><p class=\"ds-pass-state\">Down</p><p class=\"ds-pass-since\">Since 13:58</p></div><dl class=\"ds-tear ds-pass-grid\"><div><dt class=\"ds-lbl\">Method</dt><dd>GET</dd></div><div><dt class=\"ds-lbl\">Expect</dt><dd>200</dd></div><div><dt class=\"ds-lbl\">Timeout</dt><dd>10 s</dd></div></dl><div class=\"ds-pass-end\"><p class=\"ds-lbl\">Endpoint</p><p class=\"ds-mono\">https://api.example.com/health</p></div></aside>",
+      "css": ".ds-pass { width: 400px; padding: 24px; background: #f4f4f1; color: #0b0d10; border-left: 1px solid #b9bdc2; font-family: 'Barlow', ui-sans-serif, sans-serif; font-variant-numeric: tabular-nums; } .ds-tear { padding: 16px 0; border-bottom: 2px dashed #b9bdc2; margin: 0; } .ds-pass-head { display: flex; align-items: baseline; justify-content: space-between; padding-top: 0; } .ds-pass h2 { margin: 0; font-size: 22px; font-weight: 600; } .ds-lbl { margin: 0; font-family: 'Barlow Condensed', 'Barlow', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #4d535b; } .ds-pass-state { margin: 4px 0 0; font-family: 'Barlow Condensed', 'Barlow', sans-serif; font-size: 56px; line-height: 1; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #b42318; } .ds-pass-since { margin: 8px 0 0; font-size: 15px; color: #4d535b; } .ds-pass-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .ds-pass-grid dd { margin: 2px 0 0; font-family: 'Barlow Condensed', 'Barlow', sans-serif; font-size: 22px; font-weight: 600; } .ds-pass-end { padding: 16px 0; } .ds-mono { margin: 4px 0 0; font-family: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace; font-size: 14px; word-break: break-all; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Gate Board",
+    "overview": "Pulse reads like an airport departures board, not a dashboard of KPI cards. The monitor list is the board: hairline rows ordered by urgency, condensed uppercase labels, tabular figures, and a status word that is always spelled out next to its shape. Selecting a row issues a pass, a light paper slip divided by dashed tear lines, held beside the board in both color schemes.\n\nDensity is operational: a second-monitor glance must answer \"is anything broken, what changed since I looked, which one do I open\". The ground is either a cool light panel or an ink board, following the OS scheme; the left rail is always ink. Color is functional and scarce: one alert yellow means only \"changed, not yet seen\", red means only down, orange means only degraded.\n\nThe system refuses the category's default: a dark dashboard of four stat cards, a line chart and a dotted table. There are no rounded cards and no decorative shadows; structure comes from rules, rows and tear lines.",
+    "keyCharacteristics": [
+      "Ink rail and ink-or-panel ground; the monitor pass is always light paper.",
+      "Barlow Condensed uppercase for every label, control and status word; Barlow for reading text; tabular figures everywhere.",
+      "Hairline rows and heavy rules instead of cards; dashed tear lines divide the pass.",
+      "One alert yellow, reserved for unseen changes, lit until acknowledged.",
+      "State is always word plus icon, never color alone."
+    ],
+    "rules": [
+      { "name": "The Reserved Yellow Rule", "body": "Signal Yellow means \"changed, not yet seen\" and nothing else. Never use it for emphasis, hover, warnings or degraded state; once acknowledged it fades out.", "section": "colors" },
+      { "name": "The One Meaning Per Hue Rule", "body": "Red is only down (and destructive actions), orange only degraded, green only up. Paused and inactive are Slate.", "section": "colors" },
+      { "name": "The Paper Pass Rule", "body": "The monitor pass always renders on Pass Paper with light-scheme status colors, even on the dark board.", "section": "colors" },
+      { "name": "The Tabular Board Rule", "body": "`font-variant-numeric: tabular-nums` is set on body; figures in columns must align, so never override it.", "section": "typography" },
+      { "name": "The Condensed Signage Rule", "body": "Anything uppercase is Barlow Condensed with positive tracking (0.04–0.14em). Never uppercase plain Barlow.", "section": "typography" },
+      { "name": "The Flat Board Rule", "body": "No box shadows on surfaces, rows or the pass. Focus is a 2px solid ring offset 2px.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do order the board by urgency, worst state first.",
+      "Do pair every state with its icon and word; never encode state by color alone.",
+      "Do keep text on Signal Yellow in Gate Ink (#0b0d10) in both schemes.",
+      "Do render the pass on Pass Paper (#f4f4f1) in both schemes.",
+      "Do label demo data visibly (\"Demo data · synthetic\").",
+      "Do keep transitions short (300ms ease-out on the change marker, color transitions on rail items) and honor reduced motion."
+    ],
+    "donts": [
+      "Don't build rounded KPI cards, stat-card grids or a hero line chart; the board is a table.",
+      "Don't use Signal Yellow for anything but unseen changes.",
+      "Don't use red for degraded or warnings, or orange for down.",
+      "Don't add box shadows; depth is ground and rule.",
+      "Don't set radii above 4px.",
+      "Don't set uppercase text in plain Barlow or without tracking."
+    ]
+  }
+}
