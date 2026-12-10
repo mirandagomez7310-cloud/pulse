@@ -27,3 +27,16 @@ describe("log", () => {
     expect(JSON.parse(line)).toMatchObject({ level: "info", msg: "line one\nline two" });
   });
 });
+
+it("serializes errors and nested causes while redacting sensitive fields", () => {
+  const write = vi.spyOn(process.stdout, "write").mockReturnValue(true);
+  const cause = new TypeError("Connection closed");
+  log.error("Request failed", { error: new Error("Operation failed", { cause }), secret: "hidden" });
+  expect(JSON.parse(String(write.mock.calls[0]?.[0]))).toMatchObject({
+    secret: "[REDACTED]",
+    error: {
+      name: "Error", message: "Operation failed", stack: expect.any(String),
+      cause: { name: "TypeError", message: "Connection closed", stack: expect.any(String) },
+    },
+  });
+});

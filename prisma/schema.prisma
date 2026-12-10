@@ -1,0 +1,168 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/server/db/generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  emailVerified DateTime?      @db.Timestamptz(3)
+  name          String?
+  image         String?
+  passwordHash  String?
+  isDemo        Boolean        @default(false)
+  createdAt     DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime       @updatedAt @db.Timestamptz(3)
+  accounts      Account[]
+  sessions      Session[]
+  monitors      Monitor[]
+  notifications Notification[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime @db.Timestamptz(3)
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime @db.Timestamptz(3)
+
+  @@unique([identifier, token])
+}
+
+enum MonitorMethod {
+  GET
+  HEAD
+  POST
+}
+
+enum MonitorStatus {
+  PENDING
+  UP
+  DEGRADED
+  DOWN
+}
+
+model Monitor {
+  id                 String        @id @default(cuid())
+  userId             String
+  user               User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name               String        @db.VarChar(80)
+  url                String        @db.VarChar(2048)
+  method             MonitorMethod
+  intervalSec        Int
+  timeoutMs          Int           @default(10000)
+  expectedStatus     Int           @default(200)
+  latencyThresholdMs Int           @default(1000)
+  paused             Boolean       @default(false)
+  status             MonitorStatus @default(PENDING)
+  lastCheckedAt      DateTime?     @db.Timestamptz(3)
+  createdAt          DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime      @updatedAt @db.Timestamptz(3)
+  checks             CheckResult[]
+  incidents          Incident[]
+
+  @@index([userId, createdAt])
+}
+
+enum CheckOutcome {
+  SUCCESS
+  DEGRADED
+  UNEXPECTED_STATUS
+  TIMEOUT
+  DNS
+  CONNECTION
+  TLS
+  BLOCKED
+}
+
+model CheckResult {
+  id         String       @id @default(cuid())
+  monitorId  String
+  monitor    Monitor      @relation(fields: [monitorId], references: [id], onDelete: Cascade)
+  checkedAt  DateTime     @db.Timestamptz(3)
+  outcome    CheckOutcome
+  statusCode Int?
+  latencyMs  Int?
+  error      String?      @db.VarChar(500)
+  synthetic  Boolean      @default(false)
+
+  @@index([monitorId, checkedAt])
+}
+
+enum IncidentStatus {
+  OPEN
+  INVESTIGATING
+  RESOLVED
+}
+
+model Incident {
+  id            String          @id @default(cuid())
+  monitorId     String
+  monitor       Monitor         @relation(fields: [monitorId], references: [id], onDelete: Cascade)
+  status        IncidentStatus  @default(OPEN)
+  cause         String
+  openedAt      DateTime        @db.Timestamptz(3)
+  resolvedAt    DateTime?       @db.Timestamptz(3)
+  events        IncidentEvent[]
+  notifications Notification[]
+
+  @@index([monitorId, openedAt])
+}
+
+enum IncidentEventType {
+  OPENED
+  STATUS_CHANGED
+  NOTE
+  RESOLVED
+}
+
+model IncidentEvent {
+  id         String            @id @default(cuid())
+  incidentId String
+  incident   Incident          @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  type       IncidentEventType
+  message    String
+  createdAt  DateTime          @default(now()) @db.Timestamptz(3)
+}
+
+model Notification {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  incidentId String?
+  incident   Incident? @relation(fields: [incidentId], references: [id], onDelete: SetNull)
+  type       String
+  message    String
+  readAt     DateTime? @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@index([userId, readAt])
+}

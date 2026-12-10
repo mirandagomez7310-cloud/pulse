@@ -1,8 +1,11 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { auth, signOut } from "@/server/auth/config";
 import { RailNav } from "./rail-nav";
 
-export default function AppLayout({ children }: { children: ReactNode }) {
+export default async function AppLayout({ children }: { children: ReactNode }) {
+  if (!(await auth())?.user?.id) redirect("/login");
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[200px_1fr]">
       <nav
@@ -21,11 +24,19 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           Pulse
         </Link>
         <RailNav />
-        <p className="mt-auto hidden px-5 text-[13px] leading-snug text-rail-muted md:block">
-          Worker not connected yet.
-          <br />
-          Checks start in phase 3.
-        </p>
+        <div className="mt-auto px-5">
+          <form action={async () => {
+            "use server";
+            await signOut({ redirectTo: "/login" });
+          }}>
+            <button className="h-10 font-label text-[15px] font-semibold tracking-[0.08em] uppercase hover:underline" type="submit">Sign out</button>
+          </form>
+          <p className="hidden text-[13px] leading-snug text-rail-muted md:block">
+            Worker not connected yet.
+            <br />
+            Checks start in phase 3.
+          </p>
+        </div>
       </nav>
       <div className="min-w-0">{children}</div>
     </div>
